@@ -1,0 +1,709 @@
+[
+  {
+    "id": 1,
+    "kind": "solana-rpc",
+    "label": "getBalance",
+    "method": "POST",
+    "url": "https://api.mainnet-beta.solana.com/",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getBalance",
+      "params": [
+        "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu"
+      ]
+    },
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:13:25.665Z",
+    "durationMs": 82,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "eea0d2c01101441c70aa8d0a9aaece0fa77956c4e15f02d129d45b2fe8b009d9",
+    "response": {
+      "jsonrpc": "2.0",
+      "result": {
+        "context": {
+          "apiVersion": "4.4.2",
+          "slot": 476581150
+        },
+        "value": 46242392863
+      },
+      "id": 1
+    }
+  },
+  {
+    "id": 2,
+    "kind": "solana-rpc",
+    "label": "getTokenAccountsByOwner (spl-token)",
+    "method": "POST",
+    "url": "https://api.mainnet-beta.solana.com/",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getTokenAccountsByOwner",
+      "params": [
+        "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+        {
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "encoding": "jsonParsed"
+        }
+      ]
+    },
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:13:25.748Z",
+    "durationMs": 24,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "8a63c372ff860b716abe3c78daf3d19fd0ccc90491eaae926cad44c7cfe7ccdc",
+    "response": {
+      "jsonrpc": "2.0",
+      "result": {
+        "context": {
+          "slot": 476581150,
+          "apiVersion": "4.3.0-beta.2"
+        },
+        "value": [
+          {
+            "pubkey": "3JJHqAqjxcmDTm5Ewo9WfYVWuJAz26XTdDcbL2pRFMrU",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "0",
+                      "decimals": 6,
+                      "uiAmount": 0,
+                      "uiAmountString": "0"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "3P6Sw7CUa6HygJTpfxt1qjuTBPegUYgKmJoTXWjrZAfZ",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "EHi5kp8xi4bhbx8BuFYTdkpsrad3AEooXnBAuaVvQTFv",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "1",
+                      "decimals": 0,
+                      "uiAmount": 1,
+                      "uiAmountString": "1"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "4y9ZNNPgsR19WGitWRhKwyjcpZrHaHkMfaB37r5j4cL8",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "8PSvzn5sZjAdYiaAz1p27qYBaeA9eCfaqsijSfHL8weE",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "13000009",
+                      "decimals": 6,
+                      "uiAmount": 13.000009,
+                      "uiAmountString": "13.000009"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "76reH4vJnJGojBZ3AbP5Nb2tB2PuKk3dBjjaYpL9bXip",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "M3M3pSFptfpZYnWNUgAbyWzKKgPo5d1eWmX6tbiSF2K",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "0",
+                      "decimals": 9,
+                      "uiAmount": 0,
+                      "uiAmountString": "0"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "7ipi6XsMhj7fkTUkMkoBkhTQZyDDyqPirW3GopsX2pVT",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "0",
+                      "decimals": 5,
+                      "uiAmount": 0,
+                      "uiAmountString": "0"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "8QStRPpfAMGrxJ23V5N59uLFep7eJxWKkGXa1JPyM3aX",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "STEAK3frqdoKybo3R8LU85BcfajYd7dVEHiYVBcD3rG",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "10363966500",
+                      "decimals": 5,
+                      "uiAmount": 103639.665,
+                      "uiAmountString": "103639.665"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "BJG9p6XtXFdjB3MwwTaRdxzph7HvAhudRSV58y2ExiMk",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "GPmtWkeHBWhxATmUKtAt4vwQTya8J2k9ComX4fHjvXMq",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "10000000000",
+                      "decimals": 9,
+                      "uiAmount": 10,
+                      "uiAmountString": "10"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "C3kKzNEepNY3zdf87Afkyj3LF7ccZ6LQuQTo2YN5bjZt",
+            "account": {
+              "lamports": 1488440,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "dfxQsZjikuu5DGXPgX7yEpRog74HT5cJgytT3i5iLtw",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "42792582009",
+                      "decimals": 6,
+                      "uiAmount": 42792.582009,
+                      "uiAmountString": "42792.582009"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "DVVWQSUqFXe7eCQe9aDycRKGJ8CRAkdwdbvvBSrqJEZG",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "270107920381",
+                      "decimals": 9,
+                      "uiAmount": 270.107920381,
+                      "uiAmountString": "270.107920381"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "EvtJ8meitLjp6gXVB775cDJNk1fupBnkMFVfMTfUiDyR",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "HRujaWQSUMzyPFfN7R3nePAvGFJbqERCzWuvdzWqScuU",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "0",
+                      "decimals": 0,
+                      "uiAmount": 0,
+                      "uiAmountString": "0"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          },
+          {
+            "pubkey": "F4XJ5Bcamh68ZudKcTdyJ28CBHEV55hvxQqrKub5gVvh",
+            "account": {
+              "lamports": 2039280,
+              "data": {
+                "program": "spl-token",
+                "parsed": {
+                  "info": {
+                    "isNative": false,
+                    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "19112183031",
+                      "decimals": 6,
+                      "uiAmount": 19112.183031,
+                      "uiAmountString": "19112.183031"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 165
+              },
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 165
+            }
+          }
+        ]
+      },
+      "id": 1
+    }
+  },
+  {
+    "id": 3,
+    "kind": "solana-rpc",
+    "label": "getTokenAccountsByOwner (token-2022)",
+    "method": "POST",
+    "url": "https://api.mainnet-beta.solana.com/",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getTokenAccountsByOwner",
+      "params": [
+        "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+        {
+          "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "encoding": "jsonParsed"
+        }
+      ]
+    },
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:13:25.772Z",
+    "durationMs": 22,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "900dce2ecb2902e003b8495de46c7ccdd8a3c9378ed3d5b29f7671dce5fc2dfa",
+    "response": {
+      "jsonrpc": "2.0",
+      "result": {
+        "context": {
+          "slot": 476581150,
+          "apiVersion": "4.3.0-beta.2"
+        },
+        "value": [
+          {
+            "pubkey": "4HiDhgcr3HJxnPhChYByuhRw1jpJ7JiEiXzgRYDqhq5F",
+            "account": {
+              "lamports": 2157600,
+              "data": {
+                "program": "spl-token-2022",
+                "parsed": {
+                  "info": {
+                    "extensions": [
+                      {
+                        "extension": "immutableOwner"
+                      },
+                      {
+                        "extension": "transferFeeAmount",
+                        "state": {
+                          "withheldAmount": 4000000
+                        }
+                      }
+                    ],
+                    "isNative": false,
+                    "mint": "7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "96000000",
+                      "decimals": 2,
+                      "uiAmount": 960000,
+                      "uiAmountString": "960000"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 182
+              },
+              "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 182
+            }
+          },
+          {
+            "pubkey": "EvzPY8Qb6pnmmUBJhdDj62hREqoUtKzjc16NsMM61UQu",
+            "account": {
+              "lamports": 2074080,
+              "data": {
+                "program": "spl-token-2022",
+                "parsed": {
+                  "info": {
+                    "extensions": [
+                      {
+                        "extension": "immutableOwner"
+                      }
+                    ],
+                    "isNative": false,
+                    "mint": "CRTx1JouZhzSU6XytsE42UQraoGqiHgxabocVfARTy2s",
+                    "owner": "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu",
+                    "state": "initialized",
+                    "tokenAmount": {
+                      "amount": "0",
+                      "decimals": 9,
+                      "uiAmount": 0,
+                      "uiAmountString": "0"
+                    }
+                  },
+                  "type": "account"
+                },
+                "space": 170
+              },
+              "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+              "executable": false,
+              "rentEpoch": 18446744073709552000,
+              "space": 170
+            }
+          }
+        ]
+      },
+      "id": 1
+    }
+  },
+  {
+    "id": 4,
+    "kind": "coingecko",
+    "label": "onchain token price (keyless attempt)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/onchain/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,EHi5kp8xi4bhbx8BuFYTdkpsrad3AEooXnBAuaVvQTFv,8PSvzn5sZjAdYiaAz1p27qYBaeA9eCfaqsijSfHL8weE,STEAK3frqdoKybo3R8LU85BcfajYd7dVEHiYVBcD3rG,GPmtWkeHBWhxATmUKtAt4vwQTya8J2k9ComX4fHjvXMq,dfxQsZjikuu5DGXPgX7yEpRog74HT5cJgytT3i5iLtw,J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v,7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1?include_24hr_price_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:13:25.795Z",
+    "durationMs": 132,
+    "status": 401,
+    "ok": false,
+    "responseSha256": "2a196ad386741eed5366587217ce4e8e299a4f030f87d1a912e0d94e8a8843b3",
+    "response": {
+      "status": {
+        "timestamp": "2026-12-02T13:13:25.895Z",
+        "error_code": 401,
+        "error_message": "Requests without API key are not allowed for this endpoint. Sign up for an API plan at: https://www.coingecko.com/en/api/pricing."
+      }
+    }
+  },
+  {
+    "id": 5,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=So11111111111111111111111111111111111111112&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:13:25.927Z",
+    "durationMs": 107,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "1650d9569779c403bac539457f42e8ba28cd1b2837b43ba3181b6b4cb2c40dbb",
+    "response": {
+      "So11111111111111111111111111111111111111112": {
+        "usd": 72.05,
+        "usd_24h_change": -2.342265031784412
+      }
+    }
+  },
+  {
+    "id": 6,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=EHi5kp8xi4bhbx8BuFYTdkpsrad3AEooXnBAuaVvQTFv&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:13:28.535Z",
+    "durationMs": 21,
+    "status": 429,
+    "ok": false,
+    "responseSha256": "6529e19eb4c125e9bf94e997ea53c292ea8f4d6d0a8f8c25fb400947c088da2e",
+    "response": {
+      "status": {
+        "error_code": 429,
+        "error_message": "You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits."
+      }
+    }
+  },
+  {
+    "id": 7,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=EHi5kp8xi4bhbx8BuFYTdkpsrad3AEooXnBAuaVvQTFv&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:14:28.559Z",
+    "durationMs": 76,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "response": {}
+  },
+  {
+    "id": 8,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=8PSvzn5sZjAdYiaAz1p27qYBaeA9eCfaqsijSfHL8weE&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:14:31.137Z",
+    "durationMs": 90,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "response": {}
+  },
+  {
+    "id": 9,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=STEAK3frqdoKybo3R8LU85BcfajYd7dVEHiYVBcD3rG&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:14:33.729Z",
+    "durationMs": 82,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "response": {}
+  },
+  {
+    "id": 10,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=GPmtWkeHBWhxATmUKtAt4vwQTya8J2k9ComX4fHjvXMq&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:14:36.313Z",
+    "durationMs": 77,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "response": {}
+  },
+  {
+    "id": 11,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=dfxQsZjikuu5DGXPgX7yEpRog74HT5cJgytT3i5iLtw&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:14:38.893Z",
+    "durationMs": 21,
+    "status": 429,
+    "ok": false,
+    "responseSha256": "6529e19eb4c125e9bf94e997ea53c292ea8f4d6d0a8f8c25fb400947c088da2e",
+    "response": {
+      "status": {
+        "error_code": 429,
+        "error_message": "You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits."
+      }
+    }
+  },
+  {
+    "id": 12,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=dfxQsZjikuu5DGXPgX7yEpRog74HT5cJgytT3i5iLtw&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:15:38.925Z",
+    "durationMs": 78,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "response": {}
+  },
+  {
+    "id": 13,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:15:41.506Z",
+    "durationMs": 132,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "62b38b16480f80aa893789e55ef9b2e732b076aabc6bd5666d7d4a66c013b161",
+    "response": {
+      "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn": {
+        "usd": 94.76,
+        "usd_24h_change": -2.1213653851298004
+      }
+    }
+  },
+  {
+    "id": 14,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:15:44.140Z",
+    "durationMs": 50,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "4dc2ca7af2fb3872ec5dce0bc6b1bd4d23d2174c8f66eeeabff050980aea8693",
+    "response": {
+      "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+        "usd": 0.999446,
+        "usd_24h_change": -0.008738047653953434
+      }
+    }
+  },
+  {
+    "id": 15,
+    "kind": "coingecko",
+    "label": "simple token price (keyless)",
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1&vs_currencies=usd&include_24hr_change=true",
+    "auth": "none",
+    "fetchedAt": "2026-12-02T13:15:46.692Z",
+    "durationMs": 105,
+    "status": 200,
+    "ok": true,
+    "responseSha256": "d40bb3529b76ce43457d94fe79a6f61b2ee618a0ddc4aa3fc2ac73237e31e07f",
+    "response": {
+      "7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1": {
+        "usd": 1.1983e-8,
+        "usd_24h_change": -11.804075557688481
+      }
+    }
+  }
+]

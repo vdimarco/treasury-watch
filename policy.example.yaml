@@ -1,0 +1,7 @@
+monthly_burn_usd: 4000
+min_runway_months: 6
+max_single_token_pct: 30
+min_pool_liquidity_usd: 250000
+stablecoin_mints:
+  - EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v  # USDC
+  - Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB  # USDT
