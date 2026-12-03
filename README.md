@@ -4,6 +4,26 @@ An agent for the finance lead of a startup or DAO that keeps its treasury on Sol
 
 Built for the Long Tail hackathon (CoinGecko API and Superteam, AI Agents track). All work dates from 2 December 2026.
 
+## Screenshots
+
+All four come from one live run on 3 December 2026 at 11:05 UTC, saved in `examples/den-treasury-memo-keyed.md` and its `.calls.json`.
+
+**One command, three checks.** The run, then the test suite.
+
+![Terminal: the run prints runway, exposure and liquidity results, then 22 tests pass](docs/screenshots/1-terminal.png)
+
+**The memo.** Every number carries footnotes. SOL and USDC are "not trusted" because their top pools were 0 and 1 days old.
+
+![Memo: the three policy checks, each in breach, with footnoted figures](docs/screenshots/2-memo-checks.png)
+
+**The draft fix and its sources.** A sell proposal for a person to approve, then the exact request behind each footnote.
+
+![Memo: the draft rebalance proposal and the numbered sources](docs/screenshots/3-memo-proposal.png)
+
+**The call ledger.** The record behind footnote 9, trimmed to the pool the agent refused: over $2 billion in reserves, created the day before. The API key is not stored.
+
+![Call ledger: the CoinGecko request record with URL, time, status and the top pool's creation date](docs/screenshots/4-ledger.png)
+
 ## What it checks
 
 | Check | Rule |

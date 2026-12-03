@@ -33,4 +33,5 @@ Screen recording of a terminal and the rendered memo, with voice-over. Target 2:
 
 - Done on 3 December: a keyed run confirmed the liquidity path. The result was a breach (DFX and $CWIF pools below the minimum), and SOL and USDC came back "not trusted" because their top pools were hours old. Say that in shot 3 and show it in shot 4: it is the best proof that the agent does not take API numbers at face value.
 - Decide whether to show `--narrate`. It needs an Anthropic key and has not been run live either. Leave it out unless it is tested first.
-- Repo switched to public, and 2 to 4 screenshots added to the README (a submission requirement).
+- Done on 3 December: 4 screenshots in the README, from the 11:05 UTC live run.
+- Repo switched to public (a submission requirement).
