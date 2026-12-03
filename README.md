@@ -28,7 +28,7 @@ It prints the three check results and writes two files to `out/`: the memo (`.md
 
 Options: `--out <dir>`, `--watch <minutes>` (re-run on an interval and print only when a check changes state), `--narrate` (add a three-sentence summary; see below).
 
-A real run is saved in `examples/den-treasury-memo.md` with its ledger beside it. The address is a public wallet that a block explorer labels as a DAO treasury multisig; the label was not checked further.
+Two real runs are saved in `examples/`, each with its ledger beside it: `den-treasury-memo-keyed.md` (with a key, all three checks) and `den-treasury-memo.md` (no key, liquidity not evaluated). The address is a public wallet that a block explorer labels as a DAO treasury multisig; the label was not checked further.
 
 ## How CoinGecko API is used
 
@@ -36,11 +36,13 @@ CoinGecko prices every holding and supplies pool liquidity, so the three checks 
 
 | Purpose | Endpoint | Status |
 |---|---|---|
-| Token price and 24h change | `GET /onchain/simple/networks/solana/token_price/{mints}?include_24hr_price_change=true` | written from the docs; needs a key; not run live yet |
-| Top-pool liquidity, symbol | `GET /onchain/networks/solana/tokens/multi/{mints}?include=top_pools` (`reserve_in_usd` of the top pool) | written from the docs; needs a key; not run live yet |
-| Keyless fallback price | `GET /simple/token_price/solana?contract_addresses={mint}&vs_currencies=usd&include_24hr_change=true` | run live; this is what the saved example uses |
+| Token price and 24h change | `GET /onchain/simple/networks/solana/token_price/{mints}?include_24hr_price_change=true` | needs a key; run live on 3 December 2026 |
+| Top-pool liquidity, symbol, pool age | `GET /onchain/networks/solana/tokens/multi/{mints}?include=top_pools` (`reserve_in_usd` and `pool_created_at` of the top pool) | needs a key; run live on 3 December 2026 |
+| Keyless fallback price | `GET /simple/token_price/solana?contract_addresses={mint}&vs_currencies=usd&include_24hr_change=true` | run live; used when no key is set |
 
 With `COINGECKO_API_KEY` set, the onchain endpoints are used (`COINGECKO_API_PLAN=demo` switches to the demo host and header). Without a key, the onchain endpoints answer 401, so the agent records that refusal in the ledger and falls back to the keyless price endpoint, one mint per request. That path has no liquidity data, so the liquidity check reports "not evaluated" instead of guessing.
+
+The first keyed run showed why a reserve figure cannot be taken at face value: the top pool returned for SOL was a pool created that same day, pairing SOL with a new token and reporting over $2 billion in reserves. So a reserve above the minimum only counts when the pool is at least 7 days old. A younger pool is shown as "not trusted" with its age, and the check cannot pass on it. A reserve below the minimum is a breach at any age.
 
 Price data: Powered by [CoinGecko API](https://www.coingecko.com/en/api). On-chain data provided by GeckoTerminal.
 
@@ -57,11 +59,12 @@ Holdings come straight from Solana onchain data over JSON-RPC: `getBalance` for 
 
 ## Tests
 
-`bun test` runs 19 tests. The main ones replay a real recorded run (`test/fixtures/recorded-run.calls.json`, including a 429 and its retry) and check the results, the totals, the proposal sizes, and that every figure in the memo has a footnote. The rest cover policy boundaries, citation guards and the summary's number check.
+`bun test` runs 22 tests. The main ones replay two real recorded runs: a keyless one (`test/fixtures/recorded-run.calls.json`, including a 429 and its retry) and a keyed one (`test/fixtures/keyed-run.calls.json`, the onchain price and liquidity paths). They check the results, the totals, the proposal sizes, the pool-age rule, and that every figure in the memo has a footnote. The rest cover policy boundaries, citation guards and the summary's number check.
 
 ## Not built
 
-- Pool liquidity and the onchain price path have not been run against the live API, because that needs a CoinGecko key. Their parsers are written from the documentation and have no recorded fixture yet.
+- The demo-plan host and header (`COINGECKO_API_PLAN=demo`) have not been run live; only the paid-plan host has.
+- Only the single top pool per token is read. A token whose top pool is new gets "not trusted" even if it has older, deeper pools.
 - `--narrate` has not been run against the live model; only its guard is tested, with a stubbed response.
 - No web page, wallet connection, transaction signing, or posting to chat tools.
 - Token names beyond a few well-known mints appear only when a key is set, since they come from the onchain token endpoint.

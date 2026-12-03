@@ -8,6 +8,7 @@ import { runOnce } from "../src/run.ts";
 // A real run recorded on 2026-12-02 against the public Solana RPC and the
 // keyless CoinGecko endpoint. Not hand-written.
 import recorded from "./fixtures/recorded-run.calls.json";
+import keyed from "./fixtures/keyed-run.calls.json";
 
 const calls = recorded as unknown as CallRecord[];
 const ADDRESS = "CvPL8PbDMngMNwKFGcG4LpuEN3hc1ZvubPmdMHyEpdTu";
@@ -97,6 +98,57 @@ describe("replay of the recorded run", () => {
     const { report } = await replay();
     const dump = JSON.stringify(report.calls) + renderMemo(report);
     expect(dump).not.toMatch(/x-cg-(pro|demo)-api-key/i);
+  });
+});
+
+describe("replay of the recorded keyed run (onchain price and liquidity paths)", () => {
+  // Recorded on 2026-12-03 against pro-api.coingecko.com with a real key. The key is not in the file.
+  const keyedCalls = keyed as unknown as CallRecord[];
+  async function replayKeyed() {
+    let served = 0;
+    const deps: Deps = {
+      fetch: (async () => {
+        const rec = keyedCalls[served++];
+        if (!rec) throw new Error("more requests than were recorded");
+        return new Response(JSON.stringify(rec.response), { status: rec.status });
+      }) as unknown as typeof fetch,
+      now: () => new Date("2026-12-03T00:33:39.567Z"),
+      sleep: async () => {},
+    };
+    const policy = { policy: parsePolicy(POLICY_TEXT, "policy.yaml"), path: "policy.yaml", sha256: "0".repeat(64) };
+    const report = await runOnce(
+      { address: ADDRESS, policy, rpcUrl: "https://api.mainnet-beta.solana.com", coingecko: { apiKey: "k-test-not-real", plan: "pro" } },
+      deps,
+    );
+    return { report, served };
+  }
+
+  test("uses the two onchain endpoints and evaluates liquidity", async () => {
+    const { report, served } = await replayKeyed();
+    expect(served).toBe(keyedCalls.length);
+    expect(report.liquidityAvailable).toBe(true);
+    expect(report.evaluation.liquidity.evaluated).toBe(true);
+    expect(report.evaluation.liquidity.status).toBe("breach");
+    const below = report.evaluation.liquidity.rows.filter((l) => l.breach).map((l) => l.row.label);
+    expect(below).toContain("DFX");
+  });
+
+  test("a huge reserve reported by a days-old pool is not trusted", async () => {
+    const { report } = await replayKeyed();
+    const rows = report.evaluation.liquidity.rows;
+    const sol = rows.find((l) => l.row.label === "SOL (native)")!;
+    expect(sol.row.liquidity!.v).toBeGreaterThan(1e9); // what the API reported
+    expect(sol.tooNew).toBe(true);
+    const jito = rows.find((l) => l.row.label === "JitoSOL")!;
+    expect(jito.tooNew).toBe(false);
+    expect(jito.breach).toBe(false);
+    expect(renderMemo(report)).toContain("not trusted: pool is 0 day(s) old");
+  });
+
+  test("the key never reaches the ledger or the memo", async () => {
+    const { report } = await replayKeyed();
+    const dump = JSON.stringify(report.calls) + renderMemo(report);
+    expect(dump).not.toContain("k-test-not-real");
   });
 });
 

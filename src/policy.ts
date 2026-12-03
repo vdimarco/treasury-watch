@@ -65,6 +65,7 @@ export interface Row {
   value?: Fig;
   liquidity?: Fig;
   poolName?: string;
+  poolCreatedAt?: string;
   stable: boolean;
 }
 
@@ -111,6 +112,9 @@ export interface LiquidityRow {
   row: Row;
   breach: boolean;
   missing: boolean;
+  /** The top pool is younger than MIN_POOL_AGE_DAYS, so its reserve figure is not trusted. */
+  tooNew: boolean;
+  poolAgeDays?: number;
 }
 export interface LiquidityCheck {
   id: "liquidity";
@@ -132,7 +136,7 @@ const ZERO = () => fig("zero", 0, []);
 
 export function buildRows(
   holdings: { mint: string; native: boolean; amount: Fig }[],
-  info: Map<string, { price?: Fig; change24h?: Fig; liquidity?: Fig; poolName?: string; symbol?: string }>,
+  info: Map<string, { price?: Fig; change24h?: Fig; liquidity?: Fig; poolName?: string; poolCreatedAt?: string; symbol?: string }>,
   stableMints: string[],
 ): Row[] {
   const stables = new Set(stableMints);
@@ -149,6 +153,7 @@ export function buildRows(
       change24h: i.change24h,
       liquidity: i.liquidity,
       poolName: i.poolName,
+      poolCreatedAt: i.poolCreatedAt,
       stable: stables.has(h.mint),
     };
     if (i.price) {
@@ -158,7 +163,10 @@ export function buildRows(
   });
 }
 
-export function evaluate(rows: Row[], pf: PolicyFigs, liquidityAvailable: boolean): Evaluation {
+/** A pool newer than this can report any reserve it likes (one side is often a worthless token). */
+export const MIN_POOL_AGE_DAYS = 7;
+
+export function evaluate(rows: Row[], pf: PolicyFigs, liquidityAvailable: boolean, now: Date = new Date()): Evaluation {
   const priced = rows.filter((r) => r.value && r.value.v > 0);
   const unpriced = rows.filter((r) => !r.value);
   const total = sum("total priced value (USD)", priced.map((r) => r.value!), "sum of priced holdings");
@@ -182,16 +190,23 @@ export function evaluate(rows: Row[], pf: PolicyFigs, liquidityAvailable: boolea
   const concStatus: Status = total.v <= 0 ? "unknown" : concRows.some((c) => c.breach) ? "breach" : "pass";
 
   // 3. Liquidity: top-pool reserve for every priced held token.
-  const liqRows: LiquidityRow[] = priced.map((r) => ({
-    row: r,
-    missing: !r.liquidity,
-    breach: !!r.liquidity && r.liquidity.v < pf.minLiq.v,
-  }));
+  const liqRows: LiquidityRow[] = priced.map((r) => {
+    const created = r.poolCreatedAt ? Date.parse(r.poolCreatedAt) : NaN;
+    const poolAgeDays = Number.isFinite(created) ? (now.getTime() - created) / 86_400_000 : undefined;
+    return {
+      row: r,
+      missing: !r.liquidity,
+      // A reserve below the minimum is a breach at any pool age; one above it only counts from a pool old enough to trust.
+      tooNew: !!r.liquidity && poolAgeDays !== undefined && poolAgeDays < MIN_POOL_AGE_DAYS,
+      poolAgeDays,
+      breach: !!r.liquidity && r.liquidity.v < pf.minLiq.v,
+    };
+  });
   const liqStatus: Status = !liquidityAvailable
     ? "unknown"
     : liqRows.some((l) => l.breach)
       ? "breach"
-      : liqRows.some((l) => l.missing)
+      : liqRows.some((l) => l.missing || l.tooNew)
         ? "unknown"
         : "pass";
 

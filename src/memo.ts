@@ -145,7 +145,7 @@ export function renderMemo(r: Report): string {
     L.push("|---|---|---|---|");
     for (const l of lq.rows) {
       const liq = l.row.liquidity ? fn.num(l.row.liquidity, fmtUsd) : "no data";
-      L.push(`| ${cell(l.row.label)} | ${cell(l.row.poolName ?? "n/a")} | ${liq} | ${l.missing ? "unknown" : l.breach ? "below minimum" : "ok"} |`);
+      L.push(`| ${cell(l.row.label)} | ${cell(l.row.poolName ?? "n/a")} | ${liq} | ${l.missing ? "unknown" : l.breach ? "below minimum" : l.tooNew ? `not trusted: pool is ${Math.max(0, Math.floor(l.poolAgeDays ?? 0))} day(s) old` : "ok"} |`);
     }
   }
   L.push("");

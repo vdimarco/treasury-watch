@@ -26,6 +26,8 @@ export interface PriceInfo {
   change24h?: Fig;
   liquidity?: Fig;
   poolName?: string;
+  /** ISO time the top pool was created; used to distrust brand-new pools. */
+  poolCreatedAt?: string;
   symbol?: string;
   name?: string;
 }
@@ -86,6 +88,8 @@ export function parseTokensMulti(json: any, rec: CallRecord): Map<string, PriceI
         call(rec, "included[<top pool>].attributes.reserve_in_usd", `included[${pi}].attributes.reserve_in_usd`),
       ]);
       info.poolName = included[pi]?.attributes?.name;
+      const created = included[pi]?.attributes?.pool_created_at;
+      if (typeof created === "string") info.poolCreatedAt = created;
     }
     void di;
     out.set(mint, info);
@@ -152,6 +156,7 @@ export async function fetchPrices(ledger: Ledger, mints: string[], cfg: CgConfig
           if (!cur) continue;
           cur.liquidity = t.liquidity;
           cur.poolName = t.poolName;
+          cur.poolCreatedAt = t.poolCreatedAt;
           cur.symbol = t.symbol;
           cur.name = t.name;
         }

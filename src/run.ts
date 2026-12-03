@@ -25,7 +25,7 @@ export async function runOnce(opts: RunOptions, deps: Deps): Promise<Report> {
   // Native SOL and a wrapped-SOL token account share a mint; both rows get the same price.
   const rows = buildRows(h.holdings, prices.info, opts.policy.policy.stablecoin_mints);
   const pf = policyFigs(opts.policy.policy);
-  const evaluation = evaluate(rows, pf, prices.liquidityAvailable);
+  const evaluation = evaluate(rows, pf, prices.liquidityAvailable, deps.now());
   const proposal = propose(evaluation, rows, pf, opts.policy.policy.stablecoin_mints);
 
   const report: Report = {
